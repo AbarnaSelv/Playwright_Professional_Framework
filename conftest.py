@@ -1,5 +1,6 @@
 
 import pytest
+import os
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -21,6 +22,7 @@ def pytest_runtest_makereport(item, call):
 @pytest.fixture #When we don't specify a scope, Pytest uses scope="function" by default.
 def page(request):
     with sync_playwright() as playwright:
+        headless = os.getenv("CI", "false").lower() == "true"
         browser = playwright.chromium.launch(headless=False)
 
         context = browser.new_context()
