@@ -1,35 +1,36 @@
 # Playwright Professional Automation Framework
 
-A professional UI test automation framework built using **Python, Playwright, and Pytest**, following the Page Object Model (POM) design pattern.
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+![Playwright](https://img.shields.io/badge/Playwright-1.64.1-green)
+![Pytest](https://img.shields.io/badge/Pytest-9.2.0-orange)
+![GitHub Actions](https://github.com/AbarnaSelv/Playwright_Professional_Framework/actions/workflows/pytest.yml/badge.svg)
+![Automation](https://img.shields.io/badge/Automation-UI%20Testing-brightgreen)
 
-The framework automates key workflows of the [OrangeHRM Demo Application](https://opensource-demo.orangehrmlive.com/), including login, Admin, Personal Details, and PIM functionality.
+A professional UI automation testing framework built using **Python, Playwright, and Pytest**, following the Page Object Model (POM) design pattern.
+
+The framework automates key functionalities of the OrangeHRM demo application and integrates with GitHub Actions for continuous integration and automated test execution.
+
+## Project Overview
+
+This project demonstrates a scalable and maintainable approach to UI test automation, including reusable page classes, centralized test data, logging, failure screenshots, HTML reporting, and CI integration.
+
+**Application Under Test:** [OrangeHRM Open Source Demo](https://opensource-demo.orangehrmlive.com/)
 
 ## Tech Stack
 
-- **Language:** Python
-- **Automation Tool:** Playwright
-- **Test Framework:** Pytest
-- **Design Pattern:** Page Object Model (POM)
-- **Test Data:** JSON
-- **Logging:** Python Logging
-- **Reporting:** Pytest HTML
-- **Version Control:** Git and GitHub
+| Technology | Purpose |
+|---|---|
+| Python 3.13 | Programming language |
+| Playwright | Browser automation |
+| Pytest | Test execution and test management |
+| Page Object Model | Framework design pattern |
+| JSON | External test data management |
+| Python Logging | Execution logs |
+| pytest-html | HTML test reports |
+| Git & GitHub | Version control |
+| GitHub Actions | Continuous Integration |
 
-## Framework Features
-
-- Page Object Model for maintainable and reusable code.
-- Reusable browser and authenticated-page fixtures.
-- Valid and invalid login scenario testing.
-- Parameterized test execution using external JSON test data.
-- Admin module testing, including role, status, and checkbox behaviour.
-- Personal Details testing, including gender and date-of-birth selection.
-- PIM employee search, employee creation, and Employee ID verification.
-- Centralized logging to file and console.
-- Automatic screenshots on test failures.
-- HTML test execution reports.
-- Pytest markers for module-wise test execution.
-
-## Project Structure
+## Framework Architecture
 
 ```text
 Playwright_Professional_Framework/
@@ -60,144 +61,148 @@ Playwright_Professional_Framework/
 ├── screenshots/
 ├── reports/
 │
+├── .github/
+│   └── workflows/
+│       └── pytest.yml
+│
 ├── conftest.py
 ├── pytest.ini
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Prerequisites
+## Automated Test Scenarios
 
-Install the following before running the framework:
+### Login Module
+- Verify successful login with valid credentials.
+- Verify unsuccessful login with invalid credentials.
+- Execute multiple invalid login scenarios using Pytest parameterization.
 
-- Python 3.10 or later
-- Git
-- Visual Studio Code (recommended)
+### Admin Module
+- Verify user selection and checkbox behaviour.
+- Verify user role selection.
+- Verify user status selection.
+
+### Personal Details Module
+- Navigate to Personal Details.
+- Update gender.
+- Select date of birth.
+- Save and verify updated information.
+
+### PIM Module
+- Search employees using Employee ID.
+- Verify employee search results.
+- Reset employee search.
+- Add a new employee.
+- Verify the newly created employee using Employee ID.
+
+## Framework Features
+
+- **Page Object Model:** Separates page locators and application interactions from test cases.
+- **Reusable Fixtures:** Provides browser and authenticated-page fixtures through `conftest.py`.
+- **Data-Driven Testing:** Uses external JSON test data and Pytest parameterization.
+- **Logging:** Maintains execution logs for debugging and traceability.
+- **Failure Screenshots:** Automatically captures screenshots when test execution fails.
+- **HTML Reporting:** Generates detailed execution reports using pytest-html.
+- **CI Integration:** Executes the automation suite through GitHub Actions.
+- **Headless Execution:** Runs the browser in headless mode in the CI environment and headed mode locally.
 
 ## Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-```
-
-### 2. Navigate to the project directory
-
-```bash
+git clone https://github.com/AbarnaSelv/Playwright_Professional_Framework.git
 cd Playwright_Professional_Framework
 ```
 
-### 3. Create a virtual environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Activate the virtual environment
+### 3. Activate the virtual environment
 
-**Windows PowerShell:**
+For Git Bash:
 
-```powershell
-.\venv\Scripts\Activate.ps1
+```bash
+source venv/Scripts/activate
 ```
 
-### 5. Install dependencies
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Install Playwright browsers
+### 5. Install Playwright browser
 
 ```bash
 playwright install chromium
 ```
 
-## Running Tests
+## Test Execution
 
-### Run the complete test suite
-
-```bash
-pytest
-```
-
-### Run login tests
+Run the complete test suite:
 
 ```bash
-pytest -m login
+python -m pytest
 ```
 
-### Run Admin tests
+Run tests by module:
 
 ```bash
-pytest -m admin
+python -m pytest -m login
+python -m pytest -m admin
+python -m pytest -m personal_details
+python -m pytest -m pim
 ```
 
-### Run Personal Details tests
+## Test Reports
 
-```bash
-pytest -m personal_details
-```
-
-### Run PIM tests
-
-```bash
-pytest -m pim
-```
-
-## Test Data Management
-
-Test data is maintained separately in:
-
-```text
-test_data/test_data.json
-```
-
-The framework reads test data using the reusable `load_test_data()` utility.
-
-Parameterized login tests use multiple credential combinations from the JSON file, making it easier to add scenarios without duplicating test functions.
-
-## Logging
-
-The framework uses Python's built-in logging module.
-
-Logs are written to:
-
-```text
-logs/automation.log
-```
-
-Execution logs are also displayed in the terminal.
-
-## Screenshots on Test Failure
-
-The framework captures a screenshot automatically when a test's execution phase fails.
-
-Screenshots are saved in:
-
-```text
-screenshots/
-```
-
-## HTML Test Reports
-
-The framework uses `pytest-html` to generate an execution report.
-
-After running the test suite, open:
+After execution, the HTML report is generated at:
 
 ```text
 reports/report.html
 ```
 
-The report provides test execution details and results.
+Open the report in a browser to review test execution results.
 
-## Future Enhancements
+Failure screenshots are saved in:
 
-- GitHub Actions CI/CD integration.
-- Additional UI and API automation scenarios.
-- Cross-browser execution.
-- Enhanced reporting and test coverage.
+```text
+screenshots/
+```
+
+Execution logs are maintained in:
+
+```text
+logs/automation.log
+```
+
+## Continuous Integration – GitHub Actions
+
+This project uses GitHub Actions to automate test execution.
+
+The workflow is triggered by:
+- Pushes to the `main` branch.
+- Pull requests targeting the `main` branch.
+- Manual workflow execution.
+
+The CI workflow:
+1. Checks out the repository.
+2. Sets up Python.
+3. Installs project dependencies.
+4. Installs Playwright Chromium.
+5. Executes the Pytest suite.
+6. Uploads HTML reports and failure screenshots as workflow artifacts.
+
+**Latest CI execution:** Successfully completed.
+
+## Repository
+
+[Playwright Professional Automation Framework – GitHub](https://github.com/AbarnaSelv/Playwright_Professional_Framework)
 
 ## Author
 
@@ -205,4 +210,4 @@ The report provides test execution details and results.
 
 QA Automation Engineer | Python | Playwright | Pytest | Selenium | Java
 
-GitHub: [https://github.com/AbarnaSelv](https://github.com/AbarnaSelv)
+[GitHub Profile](https://github.com/AbarnaSelv)
