@@ -3,6 +3,7 @@ import os
 import pytest
 from pathlib import Path
 from pages.login_page import LoginPage
+from pages.dashboard_page import DashboardPage
 from utils.config import BASE_URL, USERNAME, PASSWORD
 from playwright.sync_api import sync_playwright
 from utils.logger import logger
@@ -56,4 +57,11 @@ def authenticated_page(page):
     login_page.navigate(BASE_URL)
     login_page.login(USERNAME, PASSWORD)
     logger.info("Authenticated session setup completed")
+    
+    dashboard_page = DashboardPage(page)
+    dashboard_page.verify_dashboard()
+
+    logger.info("Authenticated session setup completed")
+
+    return page
     return page

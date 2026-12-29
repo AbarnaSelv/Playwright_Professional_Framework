@@ -1,4 +1,3 @@
-
 import pytest
 
 from pages.dashboard_page import DashboardPage
@@ -8,8 +7,13 @@ from utils.test_data_reader import load_test_data
 
 
 @pytest.mark.login
-def test_valid_login(authenticated_page):
-    dashboard_page = DashboardPage(authenticated_page)
+def test_valid_login(page):
+    login_page = LoginPage(page)
+
+    login_page.navigate(BASE_URL)
+    login_page.login("Admin", "admin123")
+
+    dashboard_page = DashboardPage(page)
     dashboard_page.verify_dashboard()
 
 
@@ -22,7 +26,7 @@ def test_valid_login(authenticated_page):
         "Valid username and invalid password",
         "Invalid username and valid password"
     ]
-) #They are just human-readable names for individual parameterized test cases.
+)
 def test_invalid_login_scenarios(page, credentials):
     login_page = LoginPage(page)
 
