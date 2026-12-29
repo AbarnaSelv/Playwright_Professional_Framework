@@ -1,0 +1,60 @@
+
+import pytest
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from pages.login_page import LoginPage
+from utils.config import BASE_URL, USERNAME, PASSWORD
+from utils.logger import logger
+
+
+# Capture test execution result
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    setattr(item, f"rep_{report.when}", report)
+
+
+#browser fixture
+@pytest.fixture #When we don't specify a scope, Pytest uses scope="function" by default.
+def page(request):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=False)
+
+        context = browser.new_context()
+
+        page = context.new_page()
+        #context.new_page() tells Playwright to create a new browser tab
+        #Playwright creates a Page object representing that tab
+        #The variable page stores a reference to that object
+
+        yield page #Pause this fixture function and give the Page object to whoever requested it.
+
+        # Take screenshot if test fails
+        if hasattr(request.node, "rep_call") and request.node.rep_call.failed:
+            screenshot_dir = Path("screenshots")
+            screenshot_dir.mkdir(exist_ok=True)
+
+            page.screenshot(
+                path=str(screenshot_dir / f"{request.node.name}.png"),
+                full_page=True
+            )
+
+        context.close()
+        browser.close()
+
+
+@pytest.fixture(scope="function")
+def authenticated_page(page):
+    logger.info("Starting authenticated session")
+
+    login_page = LoginPage(page)
+
+    login_page.navigate(BASE_URL)
+    login_page.login(USERNAME, PASSWORD)
+
+    logger.info("Authenticated session setup completed")
+
+    return page

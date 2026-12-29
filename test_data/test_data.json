@@ -1,0 +1,21 @@
+{
+    "employee": {
+        "first_name": "Automation",
+        "middle_name": "Test",
+        "last_name": "Employee"
+    },
+    "invalid_login": [
+        {
+            "username": "WrongUser",
+            "password": "WrongPassword"
+        },
+        {
+            "username": "Admin",
+            "password": "WrongPassword"
+        },
+        {
+            "username": "WrongUser",
+            "password": "admin123"
+        }
+    ]
+}
