@@ -64,4 +64,4 @@ def authenticated_page(page):
     logger.info("Authenticated session setup completed")
 
     return page
-    return page
+    
